@@ -1,0 +1,863 @@
+<title>海参崴一天半</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+  :root {
+    --bg: #f3f6f7;
+    --surface: #ffffff;
+    --surface-2: #e8f0f2;
+    --fg: #14212a;
+    --muted: #5c6f79;
+    --line: #d3dfe3;
+    --accent: #0f5c6e;
+    --accent-soft: #dcedf1;
+    --warm: #a9551a;
+    --warm-soft: #f8e9da;
+    --hero-bg: #0c3743;
+    --hero-bg-2: #103f4b;
+    --hero-fg: #f3f9fa;
+    --hero-muted: #a8c6ce;
+    --hero-line: rgba(255, 255, 255, 0.16);
+    --hero-card: rgba(255, 255, 255, 0.05);
+    --shadow: 0 1px 2px rgba(12, 32, 40, 0.06), 0 10px 28px rgba(12, 32, 40, 0.05);
+    --radius: 16px;
+    --font-display: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+    --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: "IBM Plex Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1318;
+      --surface: #121e25;
+      --surface-2: #182a33;
+      --fg: #e6eef2;
+      --muted: #9db1bb;
+      --line: #243842;
+      --accent: #6fbbd0;
+      --accent-soft: #153039;
+      --warm: #e2a468;
+      --warm-soft: #30241a;
+      --hero-bg: #071a21;
+      --hero-bg-2: #0b2a34;
+      --hero-fg: #eaf3f5;
+      --hero-muted: #8fb0b9;
+      --hero-line: rgba(255, 255, 255, 0.12);
+      --hero-card: rgba(255, 255, 255, 0.04);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1318;
+    --surface: #121e25;
+    --surface-2: #182a33;
+    --fg: #e6eef2;
+    --muted: #9db1bb;
+    --line: #243842;
+    --accent: #6fbbd0;
+    --accent-soft: #153039;
+    --warm: #e2a468;
+    --warm-soft: #30241a;
+    --hero-bg: #071a21;
+    --hero-bg-2: #0b2a34;
+    --hero-fg: #eaf3f5;
+    --hero-muted: #8fb0b9;
+    --hero-line: rgba(255, 255, 255, 0.12);
+    --hero-card: rgba(255, 255, 255, 0.04);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding-top: 22px;
+    padding-bottom: 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(155deg, var(--hero-bg), var(--hero-bg-2));
+    color: var(--hero-fg);
+    border-radius: 22px;
+    padding: 28px 24px 24px;
+    box-shadow: var(--shadow);
+  }
+  .hero .eyebrow {
+    margin: 0;
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    color: var(--hero-muted);
+    font-weight: 600;
+  }
+  .hero h1 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 6.4vw, 2.55rem);
+    line-height: 1.25;
+    letter-spacing: 0.01em;
+    margin: 8px 0 0;
+    text-wrap: balance;
+  }
+  .hero .sub {
+    margin: 10px 0 0;
+    color: var(--hero-muted);
+    font-size: 0.92rem;
+  }
+  .flights {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 24px;
+  }
+  .flight {
+    background: var(--hero-card);
+    border: 1px solid var(--hero-line);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .flight-label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    color: var(--hero-muted);
+    font-weight: 600;
+  }
+  .flight-time {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.98rem;
+    margin-top: 5px;
+    color: var(--hero-fg);
+    font-variant-numeric: tabular-nums;
+  }
+  .flight-route {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--hero-muted);
+    margin-top: 3px;
+  }
+
+  /* Sections */
+  .section { margin-top: 44px; }
+  h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+    margin: 0 0 6px;
+    padding-left: 13px;
+    position: relative;
+    text-wrap: balance;
+  }
+  h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.28em;
+    bottom: 0.28em;
+    width: 4px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .lede {
+    margin: 0 0 18px;
+    padding-left: 13px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    max-width: 62em;
+  }
+
+  /* Cards */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+  }
+  .card + .card { margin-top: 12px; }
+
+  /* Checklist */
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li { border-top: 1px solid var(--line); }
+  .checklist li:first-child { border-top: 0; }
+  .checklist label {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    cursor: pointer;
+  }
+  .checklist input {
+    width: 18px;
+    height: 18px;
+    margin: 3px 0 0;
+    flex: none;
+    accent-color: var(--accent);
+  }
+  .checklist .body { min-width: 0; }
+  .checklist strong { display: block; font-weight: 600; font-size: 0.95rem; }
+  .checklist .when {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .checklist input:checked + .body strong {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--muted);
+  }
+  .checklist .note {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin-top: 3px;
+    line-height: 1.6;
+  }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    line-height: 1;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.02em;
+  }
+  .tag.warm { background: var(--warm-soft); color: var(--warm); }
+
+  /* Callout */
+  .callout {
+    background: var(--warm-soft);
+    border-left: 4px solid var(--warm);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-top: 12px;
+  }
+  .callout strong {
+    display: block;
+    color: var(--warm);
+    font-size: 0.86rem;
+    letter-spacing: 0.04em;
+  }
+  .callout p {
+    margin: 4px 0 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    -webkit-overflow-scrolling: touch;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 480px;
+  }
+  th, td {
+    padding: 10px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+  }
+  th {
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 700;
+    background: var(--surface-2);
+  }
+  tr:last-child td { border-bottom: 0; }
+  td.num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  td.strong { font-weight: 600; }
+
+  /* Weather */
+  .weather {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .wcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+  .wdate {
+    display: block;
+    font-size: 0.74rem;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .wtemp {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 1.65rem;
+    font-weight: 500;
+    line-height: 1.2;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+  .wfeel {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--warm);
+    font-weight: 600;
+    margin-top: 2px;
+  }
+  .wcard p {
+    margin: 8px 0 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* Lists */
+  .plain {
+    margin: 12px 0 0;
+    padding-left: 1.15em;
+    font-size: 0.92rem;
+  }
+  .plain li { margin: 5px 0; }
+  .plain li::marker { color: var(--accent); }
+
+  /* Timeline */
+  .day + .day { margin-top: 16px; }
+  .day-head {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 6px;
+  }
+  .day-date {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .day-head h3 {
+    font-family: var(--font-display);
+    font-size: 1.16rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr);
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+  }
+  .timeline li:first-child { border-top: 0; padding-top: 4px; }
+  .timeline .t {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+  .timeline .c { min-width: 0; }
+  .timeline strong { display: block; font-weight: 600; font-size: 0.94rem; line-height: 1.55; }
+  .timeline p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
+  /* Places */
+  .places {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .place {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px 18px;
+    min-width: 0;
+  }
+  .place-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .place h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0;
+  }
+  .place-meta {
+    margin: 4px 0 0;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .place p.desc {
+    margin: 8px 0 0;
+    font-size: 0.88rem;
+    line-height: 1.65;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 44px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 620px) {
+    .flights { grid-template-columns: 1fr; }
+    .weather { grid-template-columns: 1fr; }
+    .places { grid-template-columns: 1fr; }
+    .hero { padding: 24px 20px 20px; }
+    .timeline li { grid-template-columns: 70px minmax(0, 1fr); gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  @page { size: A4; margin: 12mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; }
+    .page { max-width: none; padding: 0; }
+    .hero { box-shadow: none; break-inside: avoid; }
+    .timeline li, .place, .callout { break-inside: avoid; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+
+<div class="page">
+
+  <header class="hero">
+    <p class="eyebrow">海参崴 · 符拉迪沃斯托克</p>
+    <h1>一天半，慢慢走</h1>
+    <p class="sub">2026.12.10 — 12.12 · 两人 · 北京往返 · 免签 · <a href="map.html" style="color:var(--hero-fg)">路线图</a></p>
+    <div class="flights">
+      <div class="flight">
+        <span class="flight-label">去程 CA809</span>
+        <span class="flight-time">12/10 10:55 → 15:25</span>
+        <span class="flight-route">北京首都 T3 → 海参崴</span>
+      </div>
+      <div class="flight">
+        <span class="flight-label">返程 CA810</span>
+        <span class="flight-time">12/12 16:45 → 17:25</span>
+        <span class="flight-route">海参崴 → 北京首都 T3</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>出发前要办的事</h2>
+    <p class="lede">今天先办前三项，其余出发前 48 小时收尾。勾掉一项存一项，回来还能复用。</p>
+    <div class="card">
+      <ul class="checklist">
+        <li>
+          <label>
+            <input type="checkbox" data-k="hotel">
+            <span class="body">
+              <strong>订酒店，两晚</strong>
+              <span class="when">今天 · 12/10 入住，12/12 退房</span>
+              <span class="note">首选历史酒店（History Hotel）：胜利广场正对面，评分 9.4，约 ¥500–650/晚；历史建筑没电梯，前台帮提行李。备选 Select Hotel、V Hotel、乐天。订免费取消的房型。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="zuma">
+            <span class="body">
+              <strong>预约 Zuma，12/10 18:30，两位</strong>
+              <span class="when">今天 · Google Maps 可订</span>
+              <span class="note">备注安静位置。约不上就换老船长，帝王蟹一样好。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="theater">
+            <span class="body">
+              <strong>剧院票（可选）：12/11 19:00《托斯卡》</strong>
+              <span class="when">今天 · 马林斯基滨海舞台</span>
+              <span class="note">官网 prim.mariinsky.ru 只收俄罗斯银行卡，找代购或到当地买。不看剧就把 11 号晚上留给老船长和百万街。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="cash">
+            <span class="body">
+              <strong>取人民币现金 3,000–3,500 元</strong>
+              <span class="when">今天 · 银行柜台或 ATM</span>
+              <span class="note">落地海参崴机场一次换完，汇率约 10–10.9₽/元，另收 200₽/笔。带护照和移民卡。市区 Summit Bank 只作备选。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="esim">
+            <span class="body">
+              <strong>买 eSIM</strong>
+              <span class="when">明天前</span>
+              <span class="note">落地就能用最省事。也可以到机场买 MTS 或 Megafon 实体卡，需要护照实名。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="apps">
+            <span class="body">
+              <strong>装好 Yandex Go、Yandex Maps 和翻译 App</strong>
+              <span class="when">明天 · 国内手机号可注册</span>
+              <span class="note">Yandex Go 支付方式选现金，上车核对车牌。地图提前离线下载海参崴。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="checkin">
+            <span class="body">
+              <strong>线上值机 CA809</strong>
+              <span class="when">12/9 · 国航 App</span>
+              <span class="note">国际航班一般提前 24–48 小时开放，选靠窗看金角湾。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="print">
+            <span class="body">
+              <strong>打印机票行程单、酒店订单、护照复印件</strong>
+              <span class="when">12/9</span>
+              <span class="note">入境可能查住宿地址，打印一份最稳。</span>
+            </span>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-k="pack">
+            <span class="body">
+              <strong>打包</strong>
+              <span class="when">12/9 · 清单见下面「天气与穿什么」</span>
+              <span class="note">暖宝宝、转换插头（欧标双圆 C/F）别忘。</span>
+            </span>
+          </label>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>现金与换汇</h2>
+    <p class="lede">两人 1.5 天，带 3,000–3,500 元人民币现金，落地海参崴机场一次换完（约 33,000–38,500₽）。一张银联卡备用。不看剧院可少带 600–900 元。</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>项目</th><th>预算（₽）</th><th>说明</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>机场往返打车</td><td class="num">3,400</td><td>单程 1,500–1,800₽，两人分摊</td></tr>
+          <tr><td>市内打车</td><td class="num">1,600</td><td>4–5 次短途，每次 300–500₽</td></tr>
+          <tr><td>餐饮</td><td class="num">20,000–24,000</td><td>Zuma 约 6,500；老船长帝王蟹 8,000–9,000；其余简餐咖啡</td></tr>
+          <tr><td>门票</td><td class="num">1,800</td><td>C-56 400；博物馆约 1,000；缆车 400</td></tr>
+          <tr><td>伴手礼</td><td class="num">4,000</td><td>蜂蜜、鱼子酱、巧克力</td></tr>
+          <tr><td>缓冲</td><td class="num">3,000</td><td>公厕、小费、临时开销</td></tr>
+          <tr><td class="strong">合计</td><td class="num strong">33,000–38,000</td><td>不含剧院</td></tr>
+          <tr><td>剧院（可选）</td><td class="num">6,000–10,000</td><td>两张票，约 600–900 元</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="table-wrap" style="margin-top:12px">
+      <table>
+        <thead>
+          <tr><th>换汇渠道</th><th>汇率参考</th><th>怎么用</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="strong">海参崴机场（主）<br><span style="font-weight:400;color:var(--muted)">出海关后左手边，有中文标识</span></td>
+            <td class="num">约 10–10.9₽<br>每笔 +200₽</td>
+            <td>一次把 3,000–3,500 元换完，只付一次手续费。带护照和移民卡。国际到达时段有人值守，但偶尔关窗，旁边有银联 ATM 兜底。</td>
+          </tr>
+          <tr>
+            <td class="strong">市区 Summit Bank（备选）<br><span style="font-weight:400;color:var(--muted)">ул. Адмирала Фокина, 18</span></td>
+            <td class="num">最好<br>1 元 ≈ 11–12.5₽</td>
+            <td>机场没换成再去。从胜利广场雕像背对广场，上坡约 100 米，路口左转 50 米。9:00–20:00，现金，进门取号。</td>
+          </tr>
+          <tr>
+            <td class="strong">俄罗斯农业银行 ATM</td>
+            <td class="num">约 10.8₽</td>
+            <td>银联卡取现，单笔上限 10,000₽，机场和市区都能兜底。</td>
+          </tr>
+          <tr>
+            <td class="strong">国内中国银行（可选）</td>
+            <td class="num">约 11₽</td>
+            <td>只想带少量卢布应急才换，提前 1–2 天预约；常只有 5,000₽ 大钞。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <strong>现金四件事</strong>
+      <p>① 机场一次换完最省事；窗口关了再去市区 Summit Bank，它周末可能休息。② 5,000₽ 大钞小店常拒收，换钱时多要 100 和 500₽。③ 支付宝、微信基本不能用，银联只在少数 ATM。④ 移民卡不用提前办：入境时边检或航班上直接发，B 联和护照一起随身带，换汇、住店都要看。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>天气与穿什么</h2>
+    <p class="lede">不是普通的冷：海边风大，体感比温度计低 8–10℃。日出 08:35，日落 17:37，当地时间比北京快 2 小时。</p>
+
+    <div class="weather">
+      <div class="wcard">
+        <span class="wdate">12/10 周四</span>
+        <span class="wtemp">-10°</span>
+        <span class="wfeel">体感 -18°</span>
+        <p>晴冷、干燥，北风约 5 m/s。夜里 -11°。</p>
+      </div>
+      <div class="wcard">
+        <span class="wdate">12/11 周五</span>
+        <span class="wtemp">-7°</span>
+        <span class="wfeel">体感 -17°</span>
+        <p>可能有小雪，阵风到 14 m/s，路面会滑。</p>
+      </div>
+      <div class="wcard">
+        <span class="wdate">12/12 周六</span>
+        <span class="wtemp">-7°</span>
+        <span class="wfeel">体感 -21°</span>
+        <p>有雪、风大，是三天里体感最冷的一天。</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <ul class="plain">
+        <li><strong>上身：</strong>保暖内衣 + 羊毛衫或抓绒 + 厚羽绒服，外层要防风。</li>
+        <li><strong>下身：</strong>加绒保暖裤 + 防风外裤或滑雪裤，别只穿一条牛仔裤。</li>
+        <li><strong>脚：</strong>防滑防水的雪地靴 + 羊毛袜。普通运动鞋不行，路面结冰。</li>
+        <li><strong>配件：</strong>盖住耳朵的帽子、防水手套、围脖、墨镜、暖宝宝。</li>
+        <li><strong>室内：</strong>暖气很足，分层穿、方便脱，别穿一件脱不下来的厚毛衣。</li>
+        <li><strong>手机：</strong>低温掉电快，贴身放，带充电宝。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>行程</h2>
+    <p class="lede">方案一放慢版：每天只留 3–4 个锚点，中间全是缓冲。灯塔不进主计划，天气好再去。</p>
+
+    <div class="card day">
+      <div class="day-head">
+        <span class="day-date">12/10 周四</span>
+        <h3>抵达日</h3>
+        <span class="tag">半天</span>
+      </div>
+      <ol class="timeline">
+        <li><span class="t">08:00</span><div class="c"><strong>到首都机场 T3</strong><p>国际航班提前 2.5 小时，值机、安检、免税店都不赶。</p></div></li>
+        <li><span class="t">10:55</span><div class="c"><strong>CA809 起飞</strong><p>飞行 2 小时 30 分，当地时间 15:25 落地。</p></div></li>
+        <li><span class="t">15:25</span><div class="c"><strong>落地海参崴</strong><p>入境加取行李约 40–60 分钟，移民卡收好。</p></div></li>
+        <li><span class="t">16:25</span><div class="c"><strong>机场换汇</strong><p>出海关后左手边，有中文标识。一次换完，约 15–20 分钟。带护照和移民卡。</p></div></li>
+        <li><span class="t">16:45</span><div class="c"><strong>Yandex Go 去酒店</strong><p>约 1,500–1,800₽，50–60 分钟，付现金。</p></div></li>
+        <li><span class="t">17:45</span><div class="c"><strong>入住、歇脚</strong><p>不排景点。把厚衣服换好再出门，18:30 吃饭来得及。</p></div></li>
+        <li><span class="t">18:30</span><div class="c"><strong>Zuma 晚餐</strong><p>已预约。帝王蟹、海鲜拼盘；人均约 3,000₽，账单含 10% 服务费。</p></div></li>
+        <li><span class="t">20:00</span><div class="c"><strong>胜利广场圣诞树 + 斯维特兰斯卡娅大街</strong><p>从 Zuma 打车 6 分钟（约 2.4 km，400₽）到胜利广场，看巨型圣诞树和金顶教堂夜景，再沿大街走回酒店。冷就直接回。</p></div></li>
+        <li><span class="t">21:30</span><div class="c"><strong>休息</strong><p>第二天是主日，睡够。</p></div></li>
+      </ol>
+      <div class="callout">
+        <strong>航班延误或入境慢</strong>
+        <p>晚餐顺延到 19:30，散步取消，直接回酒店。Zuma 预约晚了打电话说一声。</p>
+      </div>
+      <div class="callout">
+        <strong>冬日限定</strong>
+        <p>胜利广场的圣诞树 11 月底已经立起来，灯饰和市集 12 月上旬陆续开放。10 号晚上先去看树；11 号傍晚如果市集开了，再逛 20 分钟。</p>
+      </div>
+    </div>
+
+    <div class="card day">
+      <div class="day-head">
+        <span class="day-date">12/11 周五</span>
+        <h3>经典线，松版</h3>
+        <span class="tag">全天</span>
+      </div>
+      <ol class="timeline">
+        <li><span class="t">08:45</span><div class="c"><strong>早餐</strong><p>酒店吃，或楼下咖啡馆。09:30 前出门都来得及。</p></div></li>
+        <li><span class="t">09:45</span><div class="c"><strong>火车站 + 9288 公里纪念碑</strong><p>西伯利亚大铁路终点，红砖站房和蒸汽机车。冷了就进站里暖一下。</p></div></li>
+        <li><span class="t">10:20</span><div class="c"><strong>C-56 潜艇博物馆</strong><p>门票 200₽，只收现金，室内约 40 分钟。旁边的长明火和太平洋舰队纪念碑看 10 分钟。</p></div></li>
+        <li><span class="t">11:15</span><div class="c"><strong>凯旋门、东正教堂</strong><p>户外 20 分钟，拍完就走，不逗留。</p></div></li>
+        <li><span class="t">12:00</span><div class="c"><strong>阿尔谢尼耶夫博物馆</strong><p>室内 1.5 小时，远东历史和老物件。若闭馆，改去滨海美术馆。</p></div></li>
+        <li><span class="t">13:45</span><div class="c"><strong>午餐 Supra</strong><p>格鲁吉亚菜，哈恰普里和烤肉。排队超过 20 分钟就换中央市场。</p></div></li>
+        <li><span class="t">15:15</span><div class="c"><strong>打车去鹰巢山</strong><p>约 400₽，10 分钟。也可以坐缆车上山。</p></div></li>
+        <li><span class="t">15:45</span><div class="c"><strong>鹰巢山观景台</strong><p>金角湾大桥全景，此时是白天最好的光。户外 25 分钟，风大。</p></div></li>
+        <li><span class="t">16:20</span><div class="c"><strong>回酒店休息</strong><p>打车 10 分钟。这一段是缓冲，可以躺 40 分钟；如果胜利广场市集已经开了，17:00 去转 20 分钟。</p></div></li>
+        <li><span class="t">17:30</span><div class="c"><strong>早晚餐</strong><p>剧院附近轻食。不看剧就 18:30 去老船长吃帝王蟹，之后逛百万街。</p></div></li>
+        <li><span class="t">19:00</span><div class="c"><strong>马林斯基《托斯卡》（可选）</strong><p>约 2 小时 45 分，21:45 散场，走回酒店 20 分钟。</p></div></li>
+        <li><span class="t">22:00</span><div class="c"><strong>回酒店</strong><p>收拾行李，第二天上午不排行程。</p></div></li>
+      </ol>
+      <div class="callout">
+        <strong>怎么砍</strong>
+        <p>想拍日落金光：把鹰巢山挪到 16:10–16:50，回酒店顺延 30 分钟，晚餐不变。起晚：博物馆压到 1 小时。觉得冷：鹰巢山看完直接回酒店，晚餐提前。天气特别好、体力够：上午 10:00 先去托卡列夫斯基灯塔（打车 25 分钟单程），回来再看博物馆。</p>
+      </div>
+    </div>
+
+    <div class="card day">
+      <div class="day-head">
+        <span class="day-date">12/12 周六</span>
+        <h3>返程日</h3>
+        <span class="tag warm">不排景点</span>
+      </div>
+      <ol class="timeline">
+        <li><span class="t">08:30</span><div class="c"><strong>早餐</strong><p>慢慢吃，不赶。</p></div></li>
+        <li><span class="t">09:30</span><div class="c"><strong>自由时间</strong><p>收拾行李、酒店附近走走。想买伴手礼就在楼下超市解决，不去市场。</p></div></li>
+        <li><span class="t">11:30</span><div class="c"><strong>退房，行李寄存前台</strong><p>确认护照、移民卡、充电器都收好。</p></div></li>
+        <li><span class="t">12:00</span><div class="c"><strong>酒店附近午餐</strong><p>Rakushka 海鲜吧，或楼下平价食堂。吃轻一点。</p></div></li>
+        <li><span class="t">13:15</span><div class="c"><strong>Yandex Go 去机场</strong><p>约 1,500–1,800₽。下雪就按 70 分钟算，别卡点。</p></div></li>
+        <li><span class="t">14:15</span><div class="c"><strong>到机场，值机</strong><p>国际航班提前 2 小时。剩的卢布在机场花掉或留纪念。</p></div></li>
+        <li><span class="t">16:45</span><div class="c"><strong>CA810 起飞</strong><p>17:25 落地北京首都 T3。</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>小红书打卡点</h2>
+    <p class="lede">按行程顺序排的，不用绕路。冬天手机掉电快，拍完就揣怀里。</p>
+    <div class="card">
+      <ul class="plain">
+        <li><strong>胜利广场圣诞树</strong> · 12/10 20:00 · 夜拍最好，巨型圣诞树和金顶教堂同框；站广场中间低角度仰拍。</li>
+        <li><strong>海参崴火车站 + 9288 纪念碑</strong> · 12/11 上午 · 站内穹顶用广角仰拍，站前拍“火车 + 教堂同框”；上午 10–11 点光线最好。</li>
+        <li><strong>C-56 潜艇</strong> · 12/11 上午 · 艇身侧面和码头用长焦很出片；内部光线暗，手机开夜景模式。</li>
+        <li><strong>凯旋门、东正教堂</strong> · 12/11 中午 · 金顶配雪，站马路对面拍全景。</li>
+        <li><strong>鹰巢山观景台</strong> · 12/11 下午 · 广角收金角湾大桥全景，长焦压缩船和桥；想拍金光就 16:10 到。</li>
+        <li><strong>斯维特兰斯卡娅大街</strong> · 12/10 晚或 12/11 傍晚 · 欧式立面加圣诞灯，随手街拍。</li>
+        <li><strong>百万街涂鸦</strong> · 可选 · 不看剧院的话，晚饭后去转 20 分钟。</li>
+        <li><strong>托卡列夫斯基灯塔</strong> · 可选 · 不在主线，天气好再打车去；蓝调时刻最好看。</li>
+      </ul>
+    </div>
+    <div class="callout">
+      <strong>拍照注意</strong>
+      <p>军港、军舰、太平洋舰队总部、警察和政府大楼都不要拍。室内博物馆先看有没有禁止拍照标识。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>吃什么</h2>
+    <p class="lede">一顿贵的、一顿热闹的、一顿随意的，刚好。餐厅账单通常已含 10% 服务费，不用另给小费。</p>
+    <div class="places">
+      <article class="place">
+        <div class="place-top"><h3>Zuma</h3><span class="tag">12/10 晚餐</span></div>
+        <p class="place-meta">Partizansky Prospekt 44V，2 楼 · 人均约 3,000₽</p>
+        <p class="desc">泛亚融合菜加远东海鲜，帝王蟹、海鲜拼盘、蟹柳温沙拉都稳。必须预约，着装不用太正式，但别穿雪地裤。</p>
+      </article>
+      <article class="place">
+        <div class="place-top"><h3>Supra</h3><span class="tag">12/11 午餐</span></div>
+        <p class="place-meta">Admirala Fokina 1B · 人均 1,500–2,000₽</p>
+        <p class="desc">格鲁吉亚菜，哈恰普里、烤肉、红酒。氛围热闹，饭点排队，留 1.5 小时慢慢吃。</p>
+      </article>
+      <article class="place">
+        <div class="place-top"><h3>老船长</h3><span class="tag">备选晚餐</span></div>
+        <p class="place-meta">Narodny Ave 28，近胜利广场 · 帝王蟹 3,800₽/kg</p>
+        <p class="desc">2.4 公斤以下的帝王蟹按公斤卖，两人一只刚好。比 Zuma 随意，适合看完景点直接进。</p>
+      </article>
+      <article class="place">
+        <div class="place-top"><h3>Rakushka</h3><span class="tag">12/12 午餐</span></div>
+        <p class="place-meta">Aleutskaya 21 · 人均约 1,000₽</p>
+        <p class="desc">平价海鲜吧，生蚝、扇贝、海鲜汤。赶飞机前吃一顿不拖时间的。</p>
+      </article>
+      <article class="place">
+        <div class="place-top"><h3>中央市场</h3><span class="tag">午餐备选</span></div>
+        <p class="place-meta">Svetlanskaya 一带 · 现金</p>
+        <p class="desc">一楼买海鲜可现场加工，最省钱。也能买蜂蜜、鱼子酱、腌鱼当伴手礼。地面湿滑，穿防滑鞋。</p>
+      </article>
+      <article class="place">
+        <div class="place-top"><h3>街边咖啡馆</h3><span class="tag">随时</span></div>
+        <p class="place-meta">斯维特兰斯卡娅大街沿线 · 人均 300–500₽</p>
+        <p class="desc">走冷了就近进一家，点杯热茶或拿铁暖 20 分钟。这就是行程里最好的缓冲。</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>到了要注意</h2>
+    <div class="card">
+      <ul class="plain">
+        <li><strong>别拍军港：</strong>军舰、太平洋舰队总部、警察和政府大楼都不要举相机，被要求删除就配合。海参崴是军港城市，这条最重要。</li>
+        <li><strong>证件随身：</strong>护照和移民卡一起带，酒店会代办登记，路上也可能查。</li>
+        <li><strong>语言：</strong>英语普及度低。地址存俄文截图，打车核对车牌和价格，翻译 App 离线包先下好。</li>
+        <li><strong>12/12 是俄罗斯宪法日：</strong>周六，银行关门，商场和餐厅正常营业。</li>
+        <li><strong>插头：</strong>欧标双圆（C/F），220V，带转换头。</li>
+        <li><strong>紧急电话：</strong>112。中国领事保护热线 +86-10-12308。</li>
+        <li><strong>网络：</strong>机场有免费 Wi-Fi；本地电话卡要护照实名。</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    信息查询于 2026-12-08。航班时刻、天气、门票和营业时间出发前再核对一次；俄罗斯景点临时闭馆很常见，以门口公告为准。<br>
+    路线图：<a href="map.html" style="color:var(--accent)">map.html</a>
+  </footer>
+
+</div>
+
+<script>
+  (function () {
+    var KEY = "vvo-checklist-v1";
+    var saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {};
+    } catch (e) {
+      saved = {};
+    }
+    var boxes = document.querySelectorAll(".checklist input[type=checkbox]");
+    for (var i = 0; i < boxes.length; i++) {
+      (function (cb) {
+        var k = cb.getAttribute("data-k");
+        if (saved[k]) cb.checked = true;
+        cb.addEventListener("change", function () {
+          saved[k] = cb.checked;
+          try {
+            localStorage.setItem(KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+      })(boxes[i]);
+    }
+  })();
+</script>
